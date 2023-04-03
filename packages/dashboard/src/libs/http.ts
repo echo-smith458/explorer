@@ -1,5 +1,21 @@
 import fetch from 'cross-fetch'
 
+export interface ApiResponse<T> {
+  data: T;
+}
+
+// Usage:
+// const usersResponse = await fetchData<User[]>("https://somewhere/") 
+export async function fetchData<T>(url: string): Promise<ApiResponse<T>> {
+  const response = await fetch(url);
+  const data = await response.json();
+
+  const result : ApiResponse<T> = {
+    data
+  }
+  return result
+}
+
 export async function get(url: string) {
     return (await fetch(url)).json()
 }
